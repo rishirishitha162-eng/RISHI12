@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puppala Rishitha | Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+            --gray-color: #6c757d;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: linear-gradient(to right, #007bff, #6610f2);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 3rem;
+            margin: 0;
+        }
+        header p {
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+        nav {
+            background: var(--dark-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav ul li {
+            padding: 15px 20px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        section {
+            padding: 80px 0;
+            background: white;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--dark-color);
+            position: relative;
+        }
+        section h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            display: block;
+            margin: 10px auto;
+        }
+        .about p {
+            font-size: 1.1rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .education-item, .project-item, .cert-item {
+            background: var(--light-color);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .skill-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        .contact {
+            text-align: center;
+        }
+        .contact a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .contact a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            header p { font-size: 1.2rem; }
+            nav ul { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Puppala Rishitha</h1>
+            <p>Full Stack Developer Intern at SITER Academy, Norway</p>
+            <p>B.Tech Student at Vaagdevi College of Engineering, Warangal</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#extracurricular">Extracurricular</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section id="about" class="about">
+            <h2>About Me</h2>
+            <p>A Full Stack Developer is skilled in frontend technologies like HTML, CSS, JavaScript and backend technologies such as Python, Java, or Node.js. They also manage databases, version control, and deployment, ensuring smooth application performance. Their role bridges design and functionality to deliver end-to-end solutions.</p>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <div class="education-item">
+                <h3>Bachelor of Technology (B.Tech)</h3>
+                <p>Vaagdevi College of Engineering, Bollikunta, Warangal</p>
+                <p>CGPA: 8.15 | Expected Graduation: April 2027</p>
+            </div>
+            <div class="education-item">
+                <h3>Intermediate</h3>
+                <p>Sri Medha V Junior College, Hanumakonda</p>
+                <p>83.3% | March 2023</p>
+            </div>
+            <div class="education-item">
+                <h3>SSC</h3>
+                <p>Wisdom High School, Shambunipet, Warangal</p>
+                <p>GPA: 10.0 / 10.0 | March 2021</p>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="project-item">
+                <h3>A Multi-Class Diagnosis Using Deep Neural Network (Mar 2025 – May 2025)</h3>
+                <p>Developed a multi-layer deep neural network (EyeDeep-Net) for diagnosing multiple eye diseases.</p>
+                <p>Applied convolutional neural networks (CNN) to extract features from fundus image datasets.</p>
+                <p>Evaluated model performance using statistical parameters and benchmarked against baseline models.</p>
+            </div>
+            <!-- Add more projects here if you have them -->
+        </section>
+
+        <section id="certifications">
+            <h2>Certifications</h2>
+            <ul>
+                <li>AWS Certified Cloud Practitioner</li>
+                <li>IBM SkillBuild Artificial Intelligence Certificate</li>
+                <li>Hashgraph Developer Course</li>
+                <li>HackerRank Python Certificate</li>
+                <li>Innovation Ambassador</li>
+            </ul>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">MySQL</span>
+                <span class="skill-tag">HTML</span>
+                <span class="skill-tag">CSS</span>
+                <span class="skill-tag">ReactJS</span>
+                <!-- Add more if needed -->
+            </div>
+        </section>
+
+        <section id="extracurricular">
+            <h2>Extracurricular Activities</h2>
+            <p>Actively participated in technical workshops, seminars, and coding events.</p>
+            <p>Involved in college clubs and team-based activities, enhancing leadership and collaboration skills.</p>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Contact Me</h2>
+            <p><i class="fas fa-phone"></i> +91 7075974225 | <i class="fas fa-envelope"></i> <a href="mailto:rishirishitha162@gmail.com">rishirishitha162@gmail.com</a></p>
+            <p><i class="fab fa-github"></i> Github | <i class="fab fa-linkedin"></i> Linkedin | <i class="fas fa-certificate"></i> Credly</p>
+            <p>D/o Puppala Sambesham, Warangal, Telangana, Pincode: 506002</p>
+        </section>
+
+        <section>
+            <h2>Declaration</h2>
+            <p>I hereby declare that this portfolio is prepared by me and reflects my skills, projects, and achievements accurately. I take full responsibility for the authenticity of the details mentioned above.</p>
+            <p>Sincerely,<br>Puppala Rishitha<br>+91 7075974225, rishirishitha162@gmail.com</p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Puppala Rishitha. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

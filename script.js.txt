@@ -1,0 +1,157 @@
+// script.js - Enhanced interactivity for Puppala Rishitha's Portfolio
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Smooth scrolling for navigation links
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            if (targetSection) {
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80, // Adjust for sticky nav height
+                    behavior: 'smooth'
+                });
+                
+                // Update active class in navigation
+                navLinks.forEach(l => l.parentElement.classList.remove('active'));
+                link.parentElement.classList.add('active');
+            }
+        });
+    });
+
+    // Add active class to nav based on scroll position
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('nav li');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navItems.forEach(item => {
+            item.classList.remove('active');
+            if (item.querySelector('a').getAttribute('href') === `#${current}`) {
+                item.classList.add('active');
+            }
+        });
+    });
+
+    // Mobile menu toggle (for smaller screens)
+    const createMobileMenu = () => {
+        if (window.innerWidth <= 768) {
+            const nav = document.querySelector('nav ul');
+            if (!document.querySelector('.mobile-menu-btn')) {
+                const menuBtn = document.createElement('button');
+                menuBtn.className = 'mobile-menu-btn';
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                menuBtn.style.cssText = `
+                    display: block;
+                    background: var(--primary-color);
+                    color: white;
+                    border: none;
+                    padding: 15px;
+                    font-size: 1.5rem;
+                    cursor: pointer;
+                    position: fixed;
+                    top: 10px;
+                    right: 10px;
+                    z-index: 1000;
+                    border-radius: 50%;
+                    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+                `;
+                document.body.appendChild(menuBtn);
+
+                menuBtn.addEventListener('click', () => {
+                    nav.classList.toggle('show-mobile');
+                });
+            }
+        }
+    };
+
+    createMobileMenu();
+    window.addEventListener('resize', createMobileMenu);
+
+    // Add subtle animation on scroll for section elements
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in');
+            }
+        });
+    }, observerOptions);
+
+    // Observe education items, project items, and skill tags
+    document.querySelectorAll('.education-item, .project-item, .skill-tag').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+
+    // Add fade-in class when in view
+    const style = document.createElement('style');
+    style.textContent = `
+        .fade-in {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+        nav ul.show-mobile {
+            flex-direction: column;
+            background: var(--dark-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            transform: translateY(-100%);
+            transition: transform 0.4s ease;
+        }
+        nav ul.show-mobile.show {
+            transform: translateY(0);
+        }
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Typing effect for header (optional fun animation)
+    const headerTitle = document.querySelector('header h1');
+    const originalText = headerTitle.textContent;
+    let i = 0;
+
+    const typeWriter = () => {
+        if (i < originalText.length) {
+            headerTitle.textContent = originalText.substring(0, i + 1);
+            i++;
+            setTimeout(typeWriter, 100);
+        }
+    };
+
+    // Uncomment the line below if you want the typing effect
+    // headerTitle.textContent = '';
+    // i = 0;
+    // typeWriter();
+
+    // Simple form validation if you add a contact form later
+    console.log('Puppala Rishitha\'s Portfolio loaded successfully!');
+});
